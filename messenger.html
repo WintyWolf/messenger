@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+        .con {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+        }
+        .left {
+            width: 300px;
+            background: #fff;
+            border-right: 1px solid #ccc;
+            display: flex;
+            flex-direction: column;
+        }
+        .c {
+            padding: 15px;
+            background: #0084ff;
+            color: #fff;
+            font-weight: bold;
+        }
+        .d {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+        .d:hover {
+            background: #f2f2f2;
+        }
+        .e {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .f {
+            padding: 15px;
+            background: #0084ff;
+            color: #fff;
+            font-weight: bold;
+        }
+        .g {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #e5ebf0;
+        }
+        .h {
+            max-width: 60%;
+            padding: 10px 14px;
+            border-radius: 15px;
+        }
+        .i {
+            align-self: flex-end;
+            background: #0084ff;
+            color: #fff;
+            border-bottom-right-radius: 0;
+        }
+        .j {
+            align-self: flex-start;
+            background: #fff;
+            border-bottom-left-radius: 0;
+        }
+        .mes {
+            display: flex;
+            padding: 10px;
+            background: #fff;
+            border-top: 1px solid #ccc;
+        }
+        #l {
+            flex: 1;
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid #bbb;
+            outline: none;
+        }
+        button {
+            margin-left: 10px;
+            padding: 10px 15px;
+            border: none;
+            background: #0084ff;
+            color: #fff;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="con">
+
+        <div class="left">
+            <div class="c">Chats</div>
+            <div class="d" onclick="m('chat1')">Chat 1</div>
+            <div class="d" onclick="m('chat2')">Chat 2</div>
+        </div>
+
+        <div class="e">
+            <div class="f" id="o">Chat 1</div>
+
+            <div class="g" id="p"></div>
+
+            <div class="mes">
+                <input type="text" id="l" placeholder="write" />
+                <button onclick="q()">Send</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+let r = 'chat1';
+const s = { chat1: [], chat2: [] };
+
+function m(t) { // m = switch
+    r = t;
+    document.getElementById('o').textContent = t;
+    const u = document.getElementById('p');
+    u.innerHTML = '';
+    s[t].forEach(v => {
+        const w = document.createElement('div');
+        w.className = 'h ' + v.type;
+        w.textContent = v.text;
+        u.appendChild(w);
+    });
+}
+
+function q() { //send
+    const x = document.getElementById('l');
+    const y = x.value.trim();
+    s[r].push({ text: y, type: 'i' });
+    z(y, 'i');
+    x.value = '';
+}
+
+function z(text, type) {
+    const aa = document.getElementById('p');
+    const bb = document.createElement('div');
+    bb.className = 'h ' + type;
+    bb.textContent = text;
+    aa.appendChild(bb);
+    //aa.scrollTop = aa.scrollHeight;
+}
+    </script>
+</body>
+
+</html>
